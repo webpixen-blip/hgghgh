@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avurudu Hub</title>
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind config for custom colors -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'avurudu-red': '#D32F2F',
+            'avurudu-gold': '#FFC107',
+            'avurudu-orange': '#FF9800',
+            'avurudu-brown': '#795548',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Supabase JS Client via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Monetag Pop-under Script Placeholder -->
+  <script>(function(d,z,s){s.src='https://'+d+'/401/'+z;try{(document.body||document.documentElement).appendChild(s)}catch(e){}})('example-domain.com', 1234567, document.createElement('script'))</script>
+
+</head>
+<body class="bg-gradient-to-b from-avurudu-red to-avurudu-orange min-h-screen text-white font-sans">
+
+  <!-- Header -->
+  <header class="w-full p-4 bg-avurudu-red/80 backdrop-blur-md shadow-lg sticky top-0 z-50 flex justify-between items-center">
+    <div class="max-w-7xl mx-auto w-full flex justify-between items-center px-4">
+      <h1 id="logo-btn" class="text-2xl font-bold text-avurudu-gold drop-shadow-md cursor-pointer hover:scale-105 transition-transform">Avurudu Hub 🌞</h1>
+      <nav class="flex gap-4 text-sm font-semibold">
+        <button onclick="showView('home')" class="hover:text-avurudu-gold transition">Home</button>
+        <button onclick="document.getElementById('leaderboard-section').scrollIntoView({behavior: 'smooth'})" class="hover:text-avurudu-gold transition hidden md:block" id="nav-leaderboard">Leaderboard</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="w-full max-w-5xl mx-auto p-4 flex flex-col items-center mt-8">
+
+    <!-- HOME VIEW -->
+    <section id="view-home" class="w-full flex-col gap-12 active-view">
+      <div class="text-center mb-12 slide-up-anim">
+        <h2 class="text-4xl md:text-5xl font-extrabold text-white drop-shadow-lg mb-4">Suba Aluth Avuruddak Wewa!</h2>
+        <p class="text-lg text-white/90 max-w-2xl mx-auto drop-shadow-md">Welcome to the ultimate digital Avurudu experience! Play classic games and climb the leaderboard.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 w-full mb-16">
+        <!-- Pillow Fight Card -->
+        <div onclick="showView('pillow-fight')" class="flex flex-col items-center text-center p-6 rounded-2xl border-2 border-red-300 bg-red-100/90 shadow-xl hover:scale-105 transition-transform cursor-pointer">
+          <div class="text-6xl mb-4 text-avurudu-red">🥊</div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Kotta Pora</h3>
+          <p class="text-sm text-gray-600">Fast tapping Pillow Fight!</p>
+        </div>
+        
+        <!-- Memory Match Card -->
+        <div onclick="showView('memory-match')" class="flex flex-col items-center text-center p-6 rounded-2xl border-2 border-orange-300 bg-orange-100/90 shadow-xl hover:scale-105 transition-transform cursor-pointer">
+          <div class="text-6xl mb-4 text-avurudu-orange">🧠</div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Memory Match</h3>
+          <p class="text-sm text-gray-600">Match Avurudu foods.</p>
+        </div>
+
+        <!-- Quiz Card -->
+        <div onclick="showView('quiz')" class="flex flex-col items-center text-center p-6 rounded-2xl border-2 border-yellow-300 bg-yellow-100/90 shadow-xl hover:scale-105 transition-transform cursor-pointer">
+          <div class="text-6xl mb-4 text-avurudu-gold">⏱️</div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Avurudu Quiz</h3>
+          <p class="text-sm text-gray-600">Test your New Year knowledge.</p>
+        </div>
+
+        <!-- Elephant Eye Card -->
+        <div onclick="showView('elephant-eye')" class="flex flex-col items-center text-center p-6 rounded-2xl border-2 border-brown-300 bg-orange-50/90 shadow-xl hover:scale-105 transition-transform cursor-pointer">
+          <div class="text-6xl mb-4 text-avurudu-brown">🐘</div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Blindfold Elephant</h3>
+          <p class="text-sm text-gray-600">Pin the eye on the blurred image.</p>
+        </div>
+      </div>
+
+      <!-- Leaderboard -->
+      <div id="leaderboard-section" class="w-full max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden p-6 md:p-8 text-gray-800 mb-8">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="text-3xl">🏆</span>
+          <h2 class="text-3xl font-bold">Global Leaderboard</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse" id="leaderboard-table">
+            <thead>
+              <tr class="bg-avurudu-gold/20">
+                <th class="p-4 border-b font-semibold">Rank</th>
+                <th class="p-4 border-b font-semibold">Player</th>
+                <th class="p-4 border-b font-semibold">Game</th>
+                <th class="p-4 border-b font-semibold text-right">Score</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+              <tr><td colspan="4" class="text-center p-4">Loading scores...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PILLOW FIGHT VIEW -->
+    <section id="view-pillow-fight" class="w-full flex-col items-center hidden">
+      <h1 class="text-4xl font-black text-avurudu-gold drop-shadow-lg mb-2 text-center">Kotta Pora (Pillow Fight)</h1>
+      <p class="text-white/80 mb-8 text-center max-w-lg">Tap as fast as you can to overpower your opponent! You have 10 seconds.</p>
+      
+      <div class="w-full max-w-2xl bg-white/10 p-6 md:p-8 rounded-3xl backdrop-blur-sm shadow-2xl border border-white/20 flex flex-col items-center">
+        
+        <!-- Pre-Game Form -->
+        <div id="pf-start-screen" class="w-full flex flex-col items-center max-w-sm">
+          <input type="text" id="pf-username" placeholder="Enter your Username" class="w-full px-4 py-3 rounded-xl border-2 border-avurudu-gold text-gray-800 font-bold mb-4 text-center focus:outline-none">
+          <button onclick="startPillowFight()" class="w-full py-4 bg-avurudu-red hover:bg-red-700 text-white font-black text-2xl rounded-xl shadow-lg transition-transform hover:scale-105">START GAME</button>
+        </div>
+
+        <!-- In-Game View -->
+        <div id="pf-game-screen" class="w-full hidden flex-col items-center select-none" onpointerdown="tapPillowFight()">
+          <div class="flex justify-between w-full mb-4 px-4 text-2xl font-black">
+            <span>Score: <span id="pf-score" class="text-avurudu-gold">0</span></span>
+            <span>Time: <span id="pf-time">10s</span></span>
+          </div>
+
+          <!-- Power Bar -->
+          <div class="w-full h-8 bg-gray-800 rounded-full overflow-hidden mb-12 shadow-inner border border-white/20">
+            <div id="pf-power-bar" class="h-full bg-avurudu-gold transition-all duration-100" style="width: 0%"></div>
+          </div>
+
+          <!-- Beam and Characters -->
+          <div class="relative w-full h-48 flex justify-center items-end border-b-8 border-[#5D4037] pb-2 overflow-hidden">
+            <!-- Player -->
+            <div id="pf-player" class="absolute left-1/4 w-24 h-32 bg-avurudu-orange rounded-t-full flex items-center justify-center text-5xl shadow-lg z-10 transition-transform">
+              🧑
+              <div class="absolute -right-8 top-10 w-16 h-8 bg-white rounded-full shadow-md border-2 border-gray-200"></div>
+            </div>
+            <!-- Bot -->
+            <div id="pf-bot" class="absolute right-1/4 w-24 h-32 bg-gray-400 rounded-t-full flex items-center justify-center text-5xl shadow-lg transition-transform">
+              🤖
+            </div>
+          </div>
+          <p class="mt-8 text-sm text-white/50 animate-pulse text-center w-full">[TAP ANYWHERE CONTINUOUSLY]</p>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="pf-end-screen" class="w-full hidden flex-col items-center mt-4 text-center">
+          <h2 class="text-4xl font-black mb-2">Game Over!</h2>
+          <p id="pf-save-status" class="text-avurudu-gold mb-6 font-bold">Saving score...</p>
+          <div class="flex gap-4">
+            <button onclick="resetPillowFight()" class="px-6 py-3 bg-avurudu-red rounded-xl font-bold shadow-lg hover:scale-105 transition-transform">PLAY AGAIN</button>
+            <button onclick="alert('Monetag Reward Ad Triggered! Extra Life Granted.'); document.getElementById('pf-time').innerText='5s'; startPillowFight(true)" class="px-6 py-3 bg-avurudu-gold text-gray-900 rounded-xl font-bold shadow-lg hover:scale-105 transition-transform flex items-center gap-2">📺 Retry (Ad)</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MEMORY MATCH VIEW -->
+    <section id="view-memory-match" class="w-full flex-col items-center hidden">
+      <h1 class="text-4xl font-black text-avurudu-orange drop-shadow-lg mb-2 text-center">Memory Match</h1>
+      <p class="text-white/80 mb-6 text-center">Moves: <span id="mm-moves">0</span> | Matched: <span id="mm-matched">0</span> / 6</p>
+      <div id="mm-grid" class="grid grid-cols-4 gap-4 w-full max-w-lg mb-8"></div>
+      <h2 id="mm-win-msg" class="hidden text-3xl font-bold text-avurudu-gold animate-bounce">You Won!</h2>
+      <button onclick="initMemoryMatch()" class="mt-4 px-6 py-2 bg-white text-gray-900 font-bold rounded-xl hidden" id="mm-restart">Play Again</button>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="view-quiz" class="w-full flex-col items-center hidden">
+      <h1 class="text-4xl font-black text-avurudu-gold drop-shadow-lg mb-4 text-center">Avurudu Quiz</h1>
+      <div id="quiz-container" class="w-full max-w-xl bg-white p-8 rounded-3xl shadow-2xl text-gray-800">
+        <div class="flex justify-between items-center mb-6 border-b pb-4">
+          <span class="text-gray-500 font-bold" id="quiz-progress">Question 1 of 2</span>
+          <span class="text-red-500 font-black text-xl" id="quiz-timer">15s</span>
+        </div>
+        <h2 id="quiz-question" class="text-2xl font-bold mb-6">Question text here?</h2>
+        <div id="quiz-options" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+      <div id="quiz-result" class="hidden w-full max-w-xl bg-white p-8 rounded-3xl shadow-2xl text-center text-gray-800">
+        <h2 class="text-4xl font-black mb-4">Quiz Completed!</h2>
+        <p class="text-2xl font-bold text-avurudu-red mb-6" id="quiz-final-score">Score: 0</p>
+        <button onclick="startQuiz()" class="px-8 py-3 bg-avurudu-gold text-gray-900 rounded-xl font-bold">Play Again</button>
+      </div>
+    </section>
+
+    <!-- ELEPHANT EYE VIEW -->
+    <section id="view-elephant-eye" class="w-full flex-col items-center text-center hidden">
+      <h1 class="text-4xl font-black text-avurudu-brown drop-shadow-lg mb-2">Blindfold Elephant</h1>
+      <p class="mb-4 text-white/80">Memorize the eye! Tap exactly where it is after the blur.</p>
+      <p class="mb-4 font-bold text-xl" id="ee-status">Wait for blur...</p>
+      
+      <div id="ee-container" onclick="eeTap(event)" class="relative w-[300px] h-[300px] bg-white rounded-3xl shadow-2xl cursor-crosshair overflow-hidden border-8 border-white/20 flex items-center justify-center text-9xl bg-gray-200 transition-all duration-1000">
+        🐘
+        <div id="ee-overlay" class="absolute inset-0 bg-black/70 flex-col items-center justify-center hidden">
+           <div class="text-3xl font-bold text-avurudu-gold mb-4" id="ee-score">Score: 0/100</div>
+           <button onclick="initElephantEye(event)" class="px-6 py-2 bg-white text-gray-900 text-lg rounded-full font-bold">Play Again</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  
+  <footer class="w-full p-4 mt-12 text-center text-white/60 text-sm bg-black/20">
+    © 2026 Avurudu Hub. Built with Vanilla JS & Tailwind CSS.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
